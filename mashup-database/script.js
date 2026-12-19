@@ -139,7 +139,7 @@ function matchesFilters(row) {
 
 function sortRows(rows) {
   if (!sortCol || sortCol === "links") return rows;
-  return [...rows].sort((a, b) => {
+  return rows.toSorted((a, b) => {
     let av = sortType === "number" ? num(a[sortCol]) : norm(a[sortCol]);
     let bv = sortType === "number" ? num(b[sortCol]) : norm(b[sortCol]);
     if (av < bv) return -1 * sortDir;
@@ -204,7 +204,7 @@ function populateAlbums() {
     a.toLowerCase().localeCompare(b.toLowerCase()),
   );
 
-  els.albumSelect.innerHTML = "";
+  els.albumSelect.replaceChildren();
   const optAll = document.createElement("option");
   optAll.value = "__ALL__";
   optAll.textContent = "All Albums";
@@ -225,7 +225,7 @@ function renderList() {
   const filtered = DATA.filter(matchesFilters);
   const rows = sortRows(filtered);
 
-  els.tbody.innerHTML = "";
+  els.tbody.replaceChildren();
   els.counts.textContent = `${rows.length.toLocaleString()} / ${DATA.length.toLocaleString()} mashups`;
 
   if (rows.length === 0) {

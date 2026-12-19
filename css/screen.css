@@ -1,88 +1,171 @@
-/* Enable native cross-document view transitions (Late 2026 Web Standard) */
-@view-transition {
-  navigation: auto;
+/* ==========================================================================
+   LEWIS WAKE — OFFICIAL STYLESHEET
+   Modern Light & Dark System Theme
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 }
 
-/* ========================================================================== 
-   LEWIS WAKE - OFFICIAL WEBSITE STYLESHEET 
-   ========================================================================== */
-
-/* TABLE OF CONTENTS 
-   01. Variables (Colors, Spacing, Radii) 
-   02. Reset & Base Styles 
-   03. Typography 
-   04. Background & Effects 
-   05. Layout  
-   06. UI Components (Glass, Buttons) 
-   07. Forms 
-   08. Header & Profile 
-   09. Social Dock & Link Widgets 
-   10. Media (Video Embeds) 
-   11. Page Specific: 404 Error 
-   12. Page Specific: Privacy & Text Content 
-   13. Page Specific: Live Gigs 
-   14. Page Specific: DJ Gig History Dashboard
-   15. Page Specific: Music Releases
-   16. Footer 
-   17. Utilities 
-   ========================================================================== */
-
-/* ========================================================================== 
-   01. VARIABLES 
-   ========================================================================== */
 :root {
-  /* Colors */
-  --bg-dark: #1a0b2e; /* Deep Purple base */
-  --glass-surface: rgba(45, 35, 60, 0.4);
-  --glass-border: rgba(255, 255, 255, 0.15);
-  --text-primary: #ffffff;
-  --text-secondary: #d0c5e0; /* Slightly purple-tinted grey */
-  --accent: #bf5af2; /* Apple Purple/Pink */
+  color-scheme: light dark;
 
-  /* Spacing & Shape */
-  --radius-lg: 28px;
-  --radius-md: 18px;
-  --padding: 24px;
+  /* Raw Palette (Off-White Light & Off-Black Dark) */
+  --bg-light: #f5f4f1;
+  --bg-dark: #121214;
+
+  --surface-light: rgba(251, 251, 250, 0.82);
+  --surface-dark: rgba(27, 27, 30, 0.84);
+
+  --surface-hover-light: rgba(255, 255, 255, 0.94);
+  --surface-hover-dark: rgba(38, 38, 43, 0.92);
+
+  --border-light: rgba(22, 22, 24, 0.09);
+  --border-dark: rgba(255, 255, 255, 0.09);
+
+  --border-hover-light: rgba(22, 22, 24, 0.18);
+  --border-hover-dark: rgba(255, 255, 255, 0.18);
+
+  --text-primary-light: #161618;
+  --text-primary-dark: #f4f3ef;
+
+  --text-secondary-light: #57555e;
+  --text-secondary-dark: #a6a4ad;
+
+  --accent-light: #6d28d9;
+  --accent-dark: #a78bfa;
+
+  --cta-bg-light: #161618;
+  --cta-bg-dark: #f4f3ef;
+  --cta-text-light: #fbfbfa;
+  --cta-text-dark: #121214;
+
+  --pill-bg-light: #eae8e3;
+  --pill-bg-dark: #27272c;
+
+  --input-bg-light: #fbfbfa;
+  --input-bg-dark: #121214;
+
+  /* Semantic Tokens (with prefers-color-scheme fallback + light-dark) */
+  --bg-canvas: var(--bg-light);
+  --surface: var(--surface-light);
+  --surface-hover: var(--surface-hover-light);
+  --border: var(--border-light);
+  --border-hover: var(--border-hover-light);
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+  --accent: var(--accent-light);
+  --cta-bg: var(--cta-bg-light);
+  --cta-text: var(--cta-text-light);
+  --pill-bg: var(--pill-bg-light);
+  --input-bg: var(--input-bg-light);
+
+  /* Geometry */
+  --radius-lg: 18px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --padding: 22px;
+
+  accent-color: var(--accent);
 }
 
-/* ========================================================================== 
-   02. RESET & BASE STYLES 
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-canvas: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --surface-hover: var(--surface-hover-dark);
+    --border: var(--border-dark);
+    --border-hover: var(--border-hover-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --accent: var(--accent-dark);
+    --cta-bg: var(--cta-bg-dark);
+    --cta-text: var(--cta-text-dark);
+    --pill-bg: var(--pill-bg-dark);
+    --input-bg: var(--input-bg-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg-canvas: light-dark(var(--bg-light), var(--bg-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-hover: light-dark(var(--surface-hover-light), var(--surface-hover-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --border-hover: light-dark(var(--border-hover-light), var(--border-hover-dark));
+    --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+    --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --cta-bg: light-dark(var(--cta-bg-light), var(--cta-bg-dark));
+    --cta-text: light-dark(var(--cta-text-light), var(--cta-text-dark));
+    --pill-bg: light-dark(var(--pill-bg-light), var(--pill-bg-dark));
+    --input-bg: light-dark(var(--input-bg-light), var(--input-bg-dark));
+  }
+}
+
+/* ==========================================================================
+   RESET & BASE
    ========================================================================== */
-html {
-  scroll-behavior: smooth;
-  scrollbar-color: var(--accent) var(--bg-dark);
-  scrollbar-width: thin;
-}
-
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
-  font-family:
-    "Noto Sans",
-    -apple-system,
-    BlinkMacSystemFont,
-    sans-serif;
-  background-color: var(--bg-dark);
+  font-family: "Plus Jakarta Sans", "Noto Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-canvas);
   color: var(--text-primary);
-  min-height: 100vh;
-  overflow-x: hidden;
+  min-height: 100dvh;
+  overflow-x: clip;
   display: flex;
   justify-content: center;
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* ========================================================================== 
-   03. TYPOGRAPHY 
+img,
+svg,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:where(a:any-link, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY
    ========================================================================== */
 h1 {
   font-weight: 800;
-  font-size: 3.5rem;
-  letter-spacing: -1px;
-  margin-bottom: 4px;
+  font-size: clamp(2.2rem, 1.8rem + 1.8vw, 3.2rem);
+  letter-spacing: -0.025em;
+  margin-bottom: 6px;
   color: var(--text-primary);
   line-height: 1.1;
   text-wrap: balance;
@@ -90,24 +173,21 @@ h1 {
 
 h2 {
   font-weight: 600;
-  font-size: 1.5rem;
-  color: var(--text-primary);
-  opacity: 0.9;
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
+  color: var(--text-secondary);
   margin-bottom: 20px;
   text-wrap: balance;
 }
 
 h3 {
-  font-size: 1.5rem;
+  font-size: 0.85rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-weight: 800;
-  color: var(--text-primary);
+  letter-spacing: 0.09em;
+  font-weight: 700;
+  color: var(--text-secondary);
   margin-top: 24px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   padding-left: 4px;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-  text-wrap: balance;
 }
 
 p {
@@ -115,206 +195,185 @@ p {
   text-wrap: pretty;
 }
 
-/* ========================================================================== 
-   04. BACKGROUND & EFFECTS 
+/* ==========================================================================
+   BACKGROUND (Modern Apple-style Mesh Gradient)
    ========================================================================== */
 .aurora-bg {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: -2;
-  filter: blur(60px);
-  animation: pulse 10s ease-in-out infinite alternate;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background:
-    radial-gradient(circle at 10% 40%, rgba(88, 86, 214, 0.3), transparent 40%),
-    radial-gradient(
-      circle at 90% 10%,
-      rgba(191, 90, 242, 0.2),
-      transparent 40%
-    ),
-    radial-gradient(circle at 50% 80%, rgba(10, 132, 255, 0.2), transparent 50%);
+    radial-gradient(65% 55% at 15% 15%, rgba(160, 196, 255, 0.42), transparent 70%),
+    radial-gradient(60% 55% at 88% 12%, rgba(255, 196, 178, 0.36), transparent 68%),
+    radial-gradient(65% 60% at 78% 85%, rgba(206, 184, 255, 0.34), transparent 70%),
+    radial-gradient(55% 55% at 12% 82%, rgba(170, 232, 222, 0.28), transparent 68%);
 }
 
-@keyframes pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.8;
-  }
-  100% {
-    transform: scale(1.05);
-    opacity: 1;
+@media (prefers-color-scheme: dark) {
+  .aurora-bg {
+    background:
+      radial-gradient(65% 55% at 14% 16%, rgba(38, 74, 178, 0.36), transparent 70%),
+      radial-gradient(58% 52% at 88% 14%, rgba(138, 44, 144, 0.3), transparent 68%),
+      radial-gradient(62% 58% at 78% 86%, rgba(74, 46, 152, 0.24), transparent 70%),
+      radial-gradient(55% 55% at 14% 82%, rgba(22, 114, 134, 0.26), transparent 68%);
   }
 }
 
-/* ========================================================================== 
-   05. LAYOUT 
+/* ==========================================================================
+   LAYOUT
    ========================================================================== */
 .main-wrapper {
   width: 100%;
-  max-width: 680px;
-  padding: 40px 20px 80px 20px;
+  max-width: 720px;
+  padding: 44px 20px 80px;
   display: flex;
   flex-direction: column;
   gap: 24px;
   z-index: 1;
 }
 
-/* ========================================================================== 
-   06. UI COMPONENTS (Cards & Buttons) 
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 1000;
+  background: var(--cta-bg);
+  color: var(--cta-text);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* ==========================================================================
+   SURFACES & BUTTONS
    ========================================================================== */
-/* Glass Card Base */
 .glass {
-  background: var(--glass-surface);
-  backdrop-filter: blur(30px);
-  -webkit-backdrop-filter: blur(30px);
-  border: 1px solid var(--glass-border);
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: var(--padding);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-  transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition:
+    transform 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease;
 }
 
 .glass.interactive:hover {
-  transform: scale(1.02);
-  background: rgba(60, 50, 80, 0.6);
-  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+  background: var(--surface-hover);
+  border-color: var(--border-hover);
 }
 
-/* Primary Hero Button */
+@media (prefers-reduced-motion: reduce) {
+  .glass.interactive:hover {
+    transform: none;
+  }
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
 .btn-hero {
-  display: inline-block;
-  background: #ffffff;
-  color: #000000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  background: var(--cta-bg);
+  color: var(--cta-text);
   font-weight: 700;
-  font-size: 1.1rem;
-  padding: 14px 32px;
-  border-radius: 50px;
+  font-size: 0.98rem;
+  padding: 12px 26px;
+  border-radius: 999px;
   text-decoration: none;
-  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
-  transition:
-    transform 0.2s,
-    opacity 0.2s;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .btn-hero:hover {
-  transform: scale(1.05);
+  transform: translateY(-1px);
   opacity: 0.9;
 }
 
-/* Form Submit Button */
+.btn-hero--secondary {
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-hover);
+}
+
+.btn-hero--secondary:hover {
+  background: var(--surface-hover);
+  opacity: 1;
+}
+
 .btn-submit {
   width: 100%;
-  padding: 18px;
-  border-radius: 16px;
+  min-height: 52px;
+  padding: 16px;
+  border-radius: var(--radius-md);
   border: none;
-  background: #ffffff;
-  color: #000000;
-  font-size: 1.1rem;
+  background: var(--cta-bg);
+  color: var(--cta-text);
+  font-size: 1rem;
   font-weight: 800;
   cursor: pointer;
-  transition: opacity 0.2s;
+  transition: opacity 0.2s ease;
 }
 
 .btn-submit:hover {
   opacity: 0.9;
 }
 
-/* Gig Ticket Button */
 .btn-ticket {
-  display: inline-block;
-  padding: 0.75rem 1.5rem;
-  background-color: rgba(255, 255, 255, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 8px;
-  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.7rem 1.4rem;
+  background-color: var(--pill-bg);
+  border: 1px solid var(--border-hover);
+  border-radius: 10px;
+  color: var(--text-primary);
   text-decoration: none;
   font-weight: 600;
   text-align: center;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .btn-ticket:hover {
-  background-color: rgba(255, 255, 255, 0.25);
+  background-color: var(--surface-hover);
   transform: translateY(-2px);
 }
 
-/* ========================================================================== 
-   07. FORMS 
-   ========================================================================== */
-.contact-section {
-  margin-top: 20px;
-}
-
-.form-group {
-  margin-bottom: 20px;
-  text-wrap: balance;
-}
-
-.form-label {
-  display: block;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-bottom: 8px;
-  margin-left: 4px;
-}
-
-.form-input,
-.form-textarea {
-  width: 100%;
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid var(--glass-border);
-  border-radius: 12px;
-  padding: 16px;
-  color: var(--text-primary);
-  font-family: inherit;
-  font-size: 1.1rem;
-  transition:
-    border-color 0.2s,
-    box-shadow 0.2s;
-}
-
-.form-input:focus,
-.form-textarea:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(191, 90, 242, 0.3);
-}
-
-.form-input:user-invalid,
-.form-textarea:user-invalid {
-  border-color: #ff3b30;
-  background-color: rgba(255, 59, 48, 0.05);
-}
-
-.form-textarea {
-  resize: vertical;
-  min-height: 140px;
-}
-
-/* ========================================================================== 
-   08. HEADER & PROFILE 
+/* ==========================================================================
+   HEADER & PROFILE (WITH 2027 LOGO)
    ========================================================================== */
 .header-profile {
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: flex-start;
-  padding-top: 40px;
-  padding-bottom: 20px;
+  padding-top: 24px;
+  padding-bottom: 12px;
   gap: 32px;
 }
 
 .profile-pic {
-  width: 200px;
-  height: 200px;
+  width: 188px;
+  height: 188px;
   border-radius: 50%;
-  box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 1),
-    0 0 0 3px rgba(255, 255, 255, 0.2);
+  border: 2px solid var(--border);
   object-fit: cover;
+  object-position: center 25%;
   flex-shrink: 0;
 }
 
@@ -323,66 +382,99 @@ p {
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
+  flex: 1;
+}
+
+.brand-logo {
+  width: min(100%, 310px);
+  height: auto;
+  margin-bottom: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .brand-logo {
+    filter: invert(1);
+  }
+}
+
+.header-subtitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
 }
 
 @media (max-width: 600px) {
   .header-profile {
     flex-direction: column;
     text-align: center;
+    gap: 20px;
+    padding-top: 12px;
   }
+
   .header-text {
     align-items: center;
     text-align: center;
   }
+
+  .btn-row {
+    justify-content: center;
+  }
+
   .profile-pic {
-    margin-bottom: 16px;
+    width: 164px;
+    height: 164px;
   }
 }
 
-/* ========================================================================== 
-   09. SOCIAL DOCK & LINK WIDGETS 
+/* ==========================================================================
+   SOCIAL DOCK & FEATURED LINKS
    ========================================================================== */
 .dock-container {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 12px;
-  padding: 18px;
-  border-radius: 28px;
-  background: rgba(20, 10, 30, 0.4);
-  backdrop-filter: blur(20px);
-  border: 1px solid var(--glass-border);
-  margin-bottom: 10px;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
 }
 
 .dock-icon {
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.08);
-  transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border-radius: 13px;
+  background: var(--pill-bg);
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .dock-icon:hover {
-  background: rgba(255, 255, 255, 0.2);
-  transform: translateY(-8px) scale(1.1);
+  background: var(--border);
+  transform: translateY(-3px);
 }
 
 .dock-icon img,
 .dock-icon svg {
-  width: 24px;
-  height: 24px;
-  filter: invert(1);
+  width: 22px;
+  height: 22px;
+  filter: none;
 }
 
-/* Link Grids */
+@media (prefers-color-scheme: dark) {
+  .dock-icon img,
+  .dock-icon svg {
+    filter: invert(1);
+  }
+}
+
 .grid-2 {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 14px;
 }
 
 @media (min-width: 600px) {
@@ -398,29 +490,27 @@ p {
   text-decoration: none;
   color: var(--text-primary);
   width: 100%;
+  padding: 18px 20px;
 }
 
-/* Link Widget Icon Box */
 .icon-box {
-  width: 60px;
-  height: 60px;
-  min-width: 60px;
-  border-radius: 14px;
+  width: 54px;
+  height: 54px;
+  min-width: 54px;
+  border-radius: 13px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   overflow: hidden;
 }
 
 .icon-box img {
-  width: 32px;
-  height: 32px;
+  width: 26px;
+  height: 26px;
   object-fit: contain;
   filter: brightness(0) invert(1);
 }
 
-/* Widget Brand Gradients */
 .brand-patreon {
   background: linear-gradient(135deg, #f96854 0%, #e0533f 100%);
 }
@@ -434,35 +524,36 @@ p {
   background: linear-gradient(135deg, #0070ba 0%, #003087 100%);
 }
 
-/* Widget Text */
 .list-text {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
   flex: 1;
+  min-width: 0;
 }
 
-.list-text h4 {
-  font-size: 1.1rem;
+.list-text h4,
+.list-text .item-title {
+  font-size: 1.02rem;
   font-weight: 700;
   margin: 0;
-  line-height: 1.35;
+  line-height: 1.3;
+  color: var(--text-primary);
 }
 
 .list-text span {
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.9);
-  background: rgba(255, 255, 255, 0.15);
-  padding: 4px 10px;
-  border-radius: 12px;
+  color: var(--text-secondary);
+  background: var(--pill-bg);
+  padding: 3px 10px;
+  border-radius: 999px;
   width: fit-content;
-  backdrop-filter: blur(4px);
 }
 
-/* ========================================================================== 
-   10. MEDIA (Video Embeds) 
+/* ==========================================================================
+   MEDIA & FORMS
    ========================================================================== */
 .video-container {
   position: relative;
@@ -470,7 +561,7 @@ p {
   border-radius: var(--radius-md);
   overflow: hidden;
   background: #000;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--border);
 }
 
 .video-container iframe {
@@ -479,15 +570,62 @@ p {
   border: none;
 }
 
-/* ========================================================================== 
-   11. PAGE SPECIFIC: 404 ERROR 
+.contact-section {
+  margin-top: 8px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  margin-left: 4px;
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  color: var(--text-primary);
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent);
+}
+
+.form-input:user-invalid,
+.form-textarea:user-invalid {
+  border-color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.06);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+/* ==========================================================================
+   PAGE SPECIFIC STYLES (404, PRIVACY, GIGS, MUSIC)
    ========================================================================== */
 .error-container {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 50vh;
+  min-height: 55dvh;
   text-align: center;
   padding: 1rem;
 }
@@ -503,30 +641,26 @@ p {
   font-weight: 800;
   margin-bottom: 0;
   line-height: 1;
-  opacity: 0.8;
+  color: var(--accent);
 }
 
 .error-message {
   font-size: 1.5rem;
   font-weight: 600;
   margin-top: 0.5rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .error-subtext {
-  opacity: 0.8;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
 .btn-hero.inline {
   width: auto;
-  display: inline-block;
+  display: inline-flex;
   padding: 0.8rem 2rem;
 }
 
-/* ========================================================================== 
-   12. PAGE SPECIFIC: PRIVACY & TEXT CONTENT 
-   ========================================================================== */
 .policy-content {
   max-width: 680px;
   margin: 0 auto;
@@ -534,23 +668,21 @@ p {
 
 .policy-content h1 {
   margin-bottom: 1rem;
-  font-size: 2.5rem;
-  line-height: 1.1;
-  text-wrap: balance;
+  font-size: 2.3rem;
 }
 
 .policy-content h2 {
-  margin-top: 3rem;
+  margin-top: 2.5rem;
   margin-bottom: 1rem;
-  font-size: 1.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 1.4rem;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
   padding-bottom: 0.5rem;
 }
 
 .policy-content p {
   line-height: 1.7;
   margin-bottom: 1.2rem;
-  opacity: 0.9;
 }
 
 .policy-content ul {
@@ -566,39 +698,24 @@ p {
 }
 
 .policy-content a {
-  color: #a8b1ff;
-  text-decoration: none;
-  border-bottom: 2px solid rgba(168, 177, 255, 0.3);
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
   font-weight: 600;
-  transition:
-    color 0.2s ease,
-    border-bottom-color 0.2s ease;
-}
-
-.policy-content a:hover,
-.policy-content a:focus {
-  color: #ffffff;
-  border-bottom-color: #ffffff;
 }
 
 .date-badge {
   display: inline-block;
-  background-color: rgba(255, 255, 255, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: var(--pill-bg);
+  border: 1px solid var(--border);
   padding: 6px 14px;
-  border-radius: 50px;
+  border-radius: 999px;
   font-size: 0.85rem;
   font-weight: 500;
   margin-bottom: 2rem;
-  letter-spacing: 0.02em;
-  backdrop-filter: blur(4px);
   color: var(--text-primary);
-  text-wrap: balance;
 }
 
-/* ========================================================================== 
-   13. PAGE SPECIFIC: LIVE GIGS 
-   ========================================================================== */
 .gigs-stack {
   display: flex;
   flex-direction: column;
@@ -624,7 +741,6 @@ p {
   flex-direction: column;
   gap: 0.4rem;
   font-size: 0.9rem;
-  opacity: 0.9;
 }
 
 .gig-meta span {
@@ -650,26 +766,23 @@ p {
   }
 }
 
-/* ========================================================================== 
-   14. PAGE SPECIFIC: DJ GIG HISTORY DASHBOARD
-   ========================================================================== */
 .dashboard-grid-3 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 24px;
+  gap: 20px;
 }
 
 .stat-label {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   color: var(--text-secondary);
   text-transform: uppercase;
-  letter-spacing: 1.5px;
+  letter-spacing: 0.08em;
   font-weight: 600;
   margin-bottom: 10px;
 }
 
 .stat-value {
-  font-size: 3.5rem;
+  font-size: 3.2rem;
   font-weight: 800;
   margin: 0;
   line-height: 1;
@@ -677,22 +790,21 @@ p {
 }
 
 .stat-subtext {
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   color: var(--text-secondary);
-  margin-top: 15px;
+  margin-top: 12px;
   line-height: 1.4;
 }
 
 .city-name {
-  font-size: 1.8rem;
+  font-size: 1.65rem;
   font-weight: 700;
   margin: 0 0 8px 0;
   color: var(--text-primary);
-  text-wrap: balance;
 }
 
 .city-gigs {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: var(--text-secondary);
   font-weight: 500;
   margin: 0;
@@ -701,12 +813,10 @@ p {
 .city-hours {
   font-size: 0.9rem;
   color: var(--accent);
-  opacity: 0.9;
   margin: 5px 0 0 0;
   font-weight: 600;
 }
 
-/* Timeline / Year Bars */
 .timeline-container {
   display: flex;
   flex-direction: column;
@@ -716,21 +826,20 @@ p {
 .year-row {
   display: flex;
   align-items: center;
-  gap: 20px;
-  padding: 8px 0;
+  gap: 18px;
+  padding: 6px 0;
 }
 
 .year-label {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 700;
   width: 60px;
   color: var(--text-primary);
-  text-wrap: balance;
 }
 
 .year-bar-container {
   flex-grow: 1;
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: var(--pill-bg);
   height: 12px;
   border-radius: 6px;
   overflow: hidden;
@@ -754,32 +863,23 @@ p {
   position: absolute;
   top: 24px;
   right: 24px;
-  background: rgba(191, 90, 242, 0.15);
+  background: var(--pill-bg);
   color: var(--text-primary);
   padding: 4px 10px;
-  border-radius: 20px;
+  border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 1px;
-  border: 1px solid rgba(191, 90, 242, 0.4);
+  border: 1px solid var(--border);
 }
 
 .card-relative {
   position: relative;
 }
 
-/* ========================================================================== 
-   15. PAGE SPECIFIC: MUSIC RELEASES 
-   ========================================================================== */
 .header-music {
   text-align: center;
-  padding-top: 3rem;
+  padding-top: 2rem;
   padding-bottom: 1rem;
-}
-
-.header-music h1 {
-  font-size: 3rem;
-  margin-bottom: 0.5rem;
 }
 
 .music-grid {
@@ -797,93 +897,104 @@ p {
 }
 
 .release-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-4px);
 }
 
 .release-art {
   width: 100%;
   height: auto;
-  border-radius: var(--radius-lg, 12px);
-  box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.4),
-    0 0 0 1px rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
   margin-bottom: 1rem;
-  transition: box-shadow 0.2s ease;
-}
-
-.release-card:hover .release-art {
-  box-shadow:
-    0 15px 40px rgba(0, 0, 0, 0.6),
-    0 0 0 1px rgba(255, 255, 255, 0.2);
 }
 
 .release-title {
-  color: #ffffff;
-  font-size: 1.2rem;
+  color: var(--text-primary);
+  font-size: 1.15rem;
   font-weight: 600;
   margin: 0;
-  transition: color 0.2s ease;
+  text-transform: none;
+  letter-spacing: normal;
 }
 
 .release-card:hover .release-title {
-  color: #a238ff; /* Subtle hover color, matches your brand gradients */
+  color: var(--accent);
 }
 
-/* ========================================================================== 
-   16. FOOTER 
+/* ==========================================================================
+   FOOTER & UTILITIES
    ========================================================================== */
 .footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
   text-align: center;
-  margin-top: 40px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
   font-size: 0.9rem;
   color: var(--text-secondary);
 }
 
+.footer-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
 .footer-links a {
   color: var(--text-primary);
-  margin: 0 12px;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
-/* ========================================================================== 
-   17. UTILITIES 
-   ========================================================================== */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 .back-link {
   display: inline-flex;
   align-items: center;
-  padding: 0.75rem 1.5rem;
-  margin-bottom: 2rem;
-  background-color: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  min-height: 44px;
+  padding: 0.65rem 1.35rem;
+  margin-bottom: 1rem;
+  background-color: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
   border-radius: 999px;
   text-decoration: none;
   font-weight: 600;
-  font-size: 0.95rem;
-  backdrop-filter: blur(10px);
-  transition:
-    background-color 0.3s ease,
-    transform 0.2s ease;
+  font-size: 0.92rem;
 }
 
 .back-link:hover {
-  background-color: rgba(255, 255, 255, 0.2);
-  transform: translateY(-2px);
+  background-color: var(--surface-hover);
 }
 
-/* Divider for release items */
 .release-divider {
   width: 100%;
   max-width: 450px;
   border: 0;
-  border-top: 1px solid var(--glass-border);
+  border-top: 1px solid var(--border);
   margin: 0;
 }
 
-
-
-
-
-
-
+@media (forced-colors: active) {
+  .glass,
+  .dock-container,
+  .btn-hero,
+  .btn-submit,
+  .btn-ticket {
+    border: 2px solid ButtonBorder;
+    box-shadow: none;
+  }
+}

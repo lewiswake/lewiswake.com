@@ -16,11 +16,11 @@
     <meta property="og:image" content="https://lewiswake.com/images/lewis-wake-dj-520x347.jpg" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://lewiswake.com/music/hear-your-echo.html" />
-    <meta property="twitter:title" content="Hear Your Echo - Single | Lewis Wake" />
-    <meta property="twitter:description" content="Listen to the original single 'Hear Your Echo' by Lewis Wake. Available on Spotify, Apple Music, and all major streaming platforms." />
-    <meta property="twitter:image" content="https://lewiswake.com/images/lewis-wake-dj-520x347.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://lewiswake.com/music/hear-your-echo.html" />
+    <meta name="twitter:title" content="Hear Your Echo - Single | Lewis Wake" />
+    <meta name="twitter:description" content="Listen to the original single 'Hear Your Echo' by Lewis Wake. Available on Spotify, Apple Music, and all major streaming platforms." />
+    <meta name="twitter:image" content="https://lewiswake.com/images/lewis-wake-dj-520x347.jpg" />
 
     <!-- JSON-LD Schema -->
     <script type="application/ld+json">
@@ -41,13 +41,17 @@
 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#1a0b2e" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#170d2b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f2fa" media="(prefers-color-scheme: light)" />
 
-    <link rel="stylesheet" href="../css/screen.css" media="screen" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="../css/screen.css?v=2027" media="screen" />
 
     <style>
       /* Page-specific overrides to match your main site's aesthetic */
@@ -81,9 +85,9 @@
       .accomplishments {
         margin: 16px 0 24px 0;
         padding: 12px 20px;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 8px;
+        background: var(--pill-bg);
+        border: 1px solid var(--glass-border);
+        border-radius: 999px;
         text-align: center;
         backdrop-filter: blur(10px);
       }
@@ -91,14 +95,14 @@
         margin: 0;
         font-size: 0.95rem;
         font-weight: 500;
-        color: #e2e8f0;
+        color: var(--text-primary);
       }
       .track-meta {
         text-align: center;
         margin-top: 40px;
         padding-bottom: 20px;
         font-size: 0.75rem;
-        color: rgba(255, 255, 255, 0.4);
+        color: var(--text-secondary);
       }
       .track-meta p {
         margin: 4px 0;
@@ -130,10 +134,11 @@
   </head>
 
   <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <div class="aurora-bg" aria-hidden="true"></div>
 
     <div class="main-wrapper presave-wrapper">
-      <main>
+      <main id="main-content" tabindex="-1">
         <header class="presave-header">
           <img
             class="artwork"
@@ -261,6 +266,14 @@
           <p>ISRC: GBMJG2608327 | UPC: 5063930025067</p>
         </footer>
       </main>
+
+      <footer class="footer-links">
+        <div class="footer-meta">
+          <p>&copy; 2027 Lewis Wake</p>
+          <a href="../music/">All Music</a>
+          <a href="../">Back to Home</a>
+        </div>
+      </footer>
     </div>
   </body>
 </html>

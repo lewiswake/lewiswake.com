@@ -16,11 +16,11 @@
     <meta property="og:image" content="https://lewiswake.com/images/lewis-wake-dj-520x347.jpg" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://lewiswake.com/podcast" />
-    <meta property="twitter:title" content="Podcast & DJ Mixes | Lewis Wake" />
-    <meta property="twitter:description" content="Listen to the latest full-length DJ mixes, radio shows, and podcasts hosted and mixed by Lewis Wake." />
-    <meta property="twitter:image" content="https://lewiswake.com/images/lewis-wake-dj-520x347.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://lewiswake.com/podcast" />
+    <meta name="twitter:title" content="Podcast & DJ Mixes | Lewis Wake" />
+    <meta name="twitter:description" content="Listen to the latest full-length DJ mixes, radio shows, and podcasts hosted and mixed by Lewis Wake." />
+    <meta name="twitter:image" content="https://lewiswake.com/images/lewis-wake-dj-520x347.jpg" />
 
     <!-- JSON-LD Schema -->
     <script type="application/ld+json">
@@ -41,18 +41,18 @@
 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap"
       rel="stylesheet"
     />
     <link
       rel="stylesheet"
-      href="../css/screen.css"
+      href="../css/screen.css?v=2027"
       media="screen"
-      type="text/css"
     />
 
     <style>
@@ -135,7 +135,7 @@
       .episode-title-group h4 {
         font-size: 1.25rem;
         font-weight: 700;
-        color: #fff;
+        color: var(--text-primary);
         margin-bottom: 6px;
         line-height: 1.3;
       }
@@ -223,13 +223,14 @@
   </head>
 
   <body>
-    <div class="aurora-bg"></div>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="aurora-bg" aria-hidden="true"></div>
 
     <div class="main-wrapper">
-      <header class="header-profile">
+      <header class="header-profile" id="main-content" tabindex="-1">
         <img
           class="podcast-cover"
-          src="https://lewiswake.com/requests/assets/images/lewis-wake-dj-520x347.jpg"
+          src="../images/lewis-wake-dj-520x347.jpg"
           alt="Lewis Wake Podcast Artwork"
           id="podcast-image"
         />
@@ -362,7 +363,7 @@
       </div>
 
       <footer class="footer-links">
-        <p>&copy; 2026 Lewis Wake</p>
+        <p>&copy; 2027 Lewis Wake</p>
         <a href="../index.html">Return to Main Site</a>
       </footer>
     </div>
@@ -439,7 +440,7 @@
           document.getElementById("podcast-image").src = showImage;
 
           const container = document.getElementById("episodes-container");
-          container.innerHTML = "";
+          container.replaceChildren();
 
           const items = xmlDoc.querySelectorAll("item");
 

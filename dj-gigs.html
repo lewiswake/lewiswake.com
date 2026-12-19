@@ -16,11 +16,11 @@
     <meta property="og:image" content="https://lewiswake.com/images/lewis-wake-dj-520x347.jpg" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://lewiswake.com/dj-gigs.html" />
-    <meta property="twitter:title" content="DJ Gig History & Stats | Lewis Wake" />
-    <meta property="twitter:description" content="Explore Lewis Wake's entire DJ gig history, analytics, and performance stats from clubs and events across the UK." />
-    <meta property="twitter:image" content="https://lewiswake.com/images/lewis-wake-dj-520x347.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://lewiswake.com/dj-gigs.html" />
+    <meta name="twitter:title" content="DJ Gig History & Stats | Lewis Wake" />
+    <meta name="twitter:description" content="Explore Lewis Wake's entire DJ gig history, analytics, and performance stats from clubs and events across the UK." />
+    <meta name="twitter:image" content="https://lewiswake.com/images/lewis-wake-dj-520x347.jpg" />
 
     <!-- JSON-LD Schema -->
     <script type="application/ld+json">
@@ -41,7 +41,14 @@
 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="./css/screen.css?v=2" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/screen.css?v=2027" />
   
     <link rel="apple-touch-icon" sizes="180x180" href="./favicons/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="./favicons/favicon-32x32.png" />
@@ -50,15 +57,18 @@
     <link rel="icon" href="./favicons/favicon.ico" sizes="48x48" />
   </head>
   <body>
-    <div class="aurora-bg"></div>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="aurora-bg" aria-hidden="true"></div>
 
     <div class="main-wrapper">
+      <main id="main-content" tabindex="-1">
       <div
         class="header-text"
         style="
           width: 100%;
           border-bottom: 1px solid var(--glass-border);
           padding-bottom: 24px;
+          margin-bottom: 24px;
         "
       >
         <h1>Lewis Wake DJ History</h1>
@@ -264,6 +274,15 @@
           </div>
         </div>
       </div>
+      </main>
+
+      <footer class="footer-links">
+        <div class="footer-meta">
+          <p>&copy; 2027 Lewis Wake</p>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./">Back to Home</a>
+        </div>
+      </footer>
     </div>
   </body>
 </html>

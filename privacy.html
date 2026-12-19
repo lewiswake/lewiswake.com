@@ -3,7 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#1a0b2e" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#170d2b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f2fa" media="(prefers-color-scheme: light)" />
 
     <title>Privacy Policy | Lewis Wake</title>
     <meta name="description" content="Privacy Policy for Lewis Wake's official website. Details on data handling, site analytics, and contact form usage." />
@@ -18,9 +20,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
 
-    <link rel="stylesheet" href="./css/screen.css?v=2" media="screen" />
+    <link rel="stylesheet" href="./css/screen.css?v=2027" media="screen" />
   
     <link rel="apple-touch-icon" sizes="180x180" href="./favicons/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="./favicons/favicon-32x32.png" />
@@ -30,11 +32,13 @@
   </head>
 
   <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <div class="aurora-bg" aria-hidden="true"></div>
 
     <div class="main-wrapper">
       <a href="/" class="back-link">&larr; Back to Home</a>
 
+      <main id="main-content" tabindex="-1">
       <div class="glass">
         <div class="policy-content">
           <h1>Privacy Policy</h1>
@@ -113,9 +117,13 @@
           </p>
         </div>
       </div>
+      </main>
 
       <footer class="footer-links">
-        <p>&copy; 2026 Lewis Wake</p>
+        <div class="footer-meta">
+          <p>&copy; 2027 Lewis Wake</p>
+          <a href="./">Back to Home</a>
+        </div>
       </footer>
     </div>
   </body>

@@ -1,3 +1,9 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 /* --- CSS RESET --- */
 *,
 *::before,
@@ -30,18 +36,17 @@ h6 {
 
 /* --- DESIGN VARIABLES --- */
 :root {
+  color-scheme: dark;
   /* Colors - Modern OKLCH Palette */
-  --bg-core: oklch(0.18 0.05 280); /* Deep cyber purple-ish dark background */
-  --text-primary: oklch(0.95 0.01 280);
-  --text-secondary: oklch(0.7 0.05 280);
+  --bg-core: oklch(0.13 0.04 285); /* Deep cyber purple-ish dark background */
+  --text-primary: oklch(0.97 0.01 280);
+  --text-secondary: oklch(0.76 0.04 280);
 
-  --accent-glow: oklch(0.6 0.25 300); /* Neon Purple Glow */
-  --accent-glow-2: oklch(0.5 0.25 250); /* Blue Glow */
+  --accent-glow: oklch(0.68 0.24 305); /* Neon Purple Glow */
+  --accent-glow-2: oklch(0.58 0.22 250); /* Blue Glow */
 
-  --surface-glass: oklch(
-    0.15 0.05 280 / 0.85
-  ); /* Darker, more opaque for legibility */
-  --surface-border: oklch(0.9 0 0 / 0.2);
+  --surface-glass: oklch(0.19 0.045 285 / 0.72);
+  --surface-border: oklch(0.95 0 0 / 0.16);
 
   /* Patreon Colors */
   --patreon-brand: oklch(0.55 0.17 25);
@@ -49,10 +54,77 @@ h6 {
 
   /* Geometry */
   --radius-lg: 24px;
-  --radius-md: 12px;
-  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
 
-  --font-family: "Inter", system-ui, sans-serif;
+  --font-display: "Syne", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.site-nav {
+  position: sticky;
+  inset-block-start: 14px;
+  z-index: 60;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  max-inline-size: 1040px;
+  margin: 20px auto 0;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--surface-glass);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  border: 1px solid var(--surface-border);
+  box-shadow: 0 8px 32px oklch(0.04 0.02 285 / 0.45), inset 0 1px 0 oklch(1 0 0 / 0.14);
+}
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 40px;
+  text-decoration: none;
+  view-transition-name: site-brand;
+}
+.site-brand img {
+  block-size: 32px;
+  inline-size: auto;
+}
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 38px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+.nav-link:hover {
+  color: var(--text-primary);
+  background-color: oklch(1 0 0 / 0.1);
+}
+.nav-link[aria-current="page"] {
+  color: oklch(0.13 0.03 285);
+  background-color: oklch(0.98 0.01 285);
+}
+@media (max-width: 720px) {
+  .site-nav {
+    border-radius: var(--radius-lg);
+    justify-content: center;
+  }
+  .nav-links {
+    justify-content: center;
+  }
 }
 
 html {
