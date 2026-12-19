@@ -1,93 +1,42 @@
 # lewiswake.com
 
-This is the official repository for **lewiswake.com**, a personal website hosted on GitHub Pages. It’s a central hub for my work and includes a custom-built toolset for managing DJ song requests.
+Official website for **Lewis Wake** — DJ & Producer based in Scotland, hosted on GitHub Pages.
 
----
+## Overview
 
-## Website Sections
+A fast, zero-build static site serving as the central hub for bookings, upcoming gigs, music releases, featured links, and social profiles, alongside standalone archive and utility pages.
 
-### Main Website
+### Highlights
+- **2027 Brand & Visual System**: Incorporates the 2027 Lewis Wake wordmark (`images/logo/`) with automatic light/dark adaptation (`prefers-color-scheme`), off-white / off-black surfaces, and subtle layered mesh gradients (`css/screen.css`).
+- **Modern Web Standards**: Native CSS `light-dark()`, `@view-transition` page transitions, `prefers-reduced-motion` support, semantic landmarks, and accessible `:focus-visible` states.
+- **SEO & Metadata**: Structured `Person` JSON-LD schema, Open Graph / Twitter Card metadata, `robots.txt`, and `sitemap.xml`.
 
-Landing page that showcases my work, projects, and general info.
+## Structure
 
-### DJ Request Tool
+- `index.html` — Main public landing page (profile, 2027 logo, upcoming gigs & booking links, social dock, featured links, trending mashup video, and Formspree contact form).
+- `css/screen.css` — Shared design system and page styles.
+- `images/logo/` & `logo 2027/` — 2027 horizontal and stacked SVG/PNG brand marks.
+- `music/` — Original music catalogue and release landing pages (`hear-your-echo.html`).
+- `hallowake/` — Hallowake Halloween mashup album series.
+- `dj-edits/` — Searchable DJ edits catalogue (`data.json`).
+- `mashup-database/` — Searchable mashup archive, artist index, and stats.
+- `dj-gigs.html` — Verified club gig history & stats.
+- `podcast/` — Podcast & full-length DJ mixes RSS hub.
+- `requests/` — Redirects to [requestcue.com/lewiswake](https://requestcue.com/lewiswake).
+- `privacy.html` & `404.html` — Privacy policy and custom 404 page.
 
-Front-end page for audiences to submit song requests during a set.
-**URL:** [https://lewiswake.com/requests/](https://lewiswake.com/requests/)
+## Local Development
 
-### DJ Dashboard
+No build step or dependencies required.
 
-Private dashboard to manage and organize incoming requests in real time.
-**URL:** [https://lewiswake.com/dj-dashboard/](https://lewiswake.com/dj-dashboard/)
+```sh
+git clone https://github.com/lewiswake/lewiswake.com.git
+cd lewiswake.com
+python3 -m http.server 8000
+```
 
----
+Then open [http://localhost:8000](http://localhost:8000).
 
-## Key Features
+## Deployment
 
-* **GitHub Pages Deployment** – Simple, reliable hosting directly from this repo.
-* **Interactive DJ Tools** – Public request form + private dashboard for real-time management.
-
----
-
-## Technologies Used
-
-* HTML
-* CSS
-* JavaScript
-
----
-
-## Getting Started
-
-### Prerequisites
-
-* A modern web browser
-* A code editor (optional but recommended)
-
-### Installation
-
-1. **Clone the repository**
-
-   ```sh
-   git clone https://github.com/lewiswake/lewiswake.com.git
-   cd lewiswake.com
-   ```
-
-2. **Run locally**
-
-   * Open `index.html` directly in your browser, **or**
-   * Use a live server extension in your editor (e.g., VS Code “Live Server”).
-
----
-
-## Contributing
-
-Contributions are welcome! If you have ideas for improvements:
-
-1. **Fork** the repository
-2. **Create a feature branch**
-
-   ```sh
-   git checkout -b feature/AmazingFeature
-   ```
-3. **Commit** your changes
-
-   ```sh
-   git commit -m "feat: add AmazingFeature"
-   ```
-4. **Push** to your branch
-
-   ```sh
-   git push origin feature/AmazingFeature
-   ```
-5. **Open a Pull Request**
-
----
-
-## License
-
-Distributed under the **MIT License**. See [`LICENSE`](./LICENSE) for details.
-
----
-
-*This README was generated from the project description and the current site structure.*
+Deployed automatically to GitHub Pages from `main` via `.github/workflows/static.yml`.
